@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="system-ui,-apple-system,sans-serif">
+  <rect width="760" height="470" fill="#ffffff" rx="8"/>
+  <text x="24" y="32" font-size="16" font-weight="700" fill="#111827">Study 2: Multi-Turn 6,136-LOC Static Audit (Uniform max_tokens = 65,536)</text>
+  <text x="24" y="52" font-size="12" fill="#4b5563">Wall-clock duration (seconds); historical Qwen4-35B-A3B XHigh baseline = 5,166s (86 min, off-scale). ★ = caught primary stub-fidelity defect.</text>
+  <text x="24" y="88" font-size="11.5" font-weight="600" fill="#111827">Inkling 2 Mini (low)</text>
+  <rect x="245" y="75" width="61" height="18" rx="3" fill="#6b7280"/>
+  <text x="314" y="88" font-size="11.5" fill="#111827">28.8s · $0.002</text>
+  <text x="24" y="119" font-size="11.5" font-weight="600" fill="#111827">Muse Glimmer 1.5 (low)</text>
+  <rect x="245" y="106" width="72" height="18" rx="3" fill="#2563eb"/>
+  <text x="325" y="119" font-size="11.5" fill="#111827">33.5s · $0.019 ★</text>
+  <text x="24" y="150" font-size="11.5" font-weight="600" fill="#111827">Mistral 5 Nano (low)</text>
+  <rect x="245" y="137" width="80" height="18" rx="3" fill="#059669"/>
+  <text x="333" y="150" font-size="11.5" fill="#111827">37.3s · $0.005 ★</text>
+  <text x="24" y="181" font-size="11.5" font-weight="600" fill="#111827">Mistral 5 Nano (high)</text>
+  <rect x="245" y="168" width="128" height="18" rx="3" fill="#059669"/>
+  <text x="381" y="181" font-size="11.5" fill="#111827">59.9s · $0.008 ★</text>
+  <text x="24" y="212" font-size="11.5" font-weight="600" fill="#111827">DaisyRose-27B (low)</text>
+  <rect x="245" y="199" width="131" height="18" rx="3" fill="#d97706"/>
+  <text x="384" y="212" font-size="11.5" fill="#111827">61.3s · $0.053</text>
+  <text x="24" y="243" font-size="11.5" font-weight="600" fill="#111827">Qwen3.8-27B (low)</text>
+  <rect x="245" y="230" width="135" height="18" rx="3" fill="#7c3aed"/>
+  <text x="388" y="243" font-size="11.5" fill="#111827">63.2s · $0.040</text>
+  <text x="24" y="274" font-size="11.5" font-weight="600" fill="#111827">Muse Glimmer 1.5 (high)</text>
+  <rect x="245" y="261" width="173" height="18" rx="3" fill="#2563eb"/>
+  <text x="426" y="274" font-size="11.5" fill="#111827">80.7s · $0.039 ★</text>
+  <text x="24" y="305" font-size="11.5" font-weight="600" fill="#111827">Qwen3.8-27B (xhigh) [EMPTY]</text>
+  <rect x="245" y="292" width="236" height="18" rx="3" fill="#dc2626"/>
+  <text x="489" y="305" font-size="11.5" fill="#111827">110.1s · $0.070</text>
+  <text x="24" y="336" font-size="11.5" font-weight="600" fill="#111827">Qwen3.8-27B (medium)</text>
+  <rect x="245" y="323" width="249" height="18" rx="3" fill="#7c3aed"/>
+  <text x="502" y="336" font-size="11.5" fill="#111827">116.0s · $0.062</text>
+  <text x="24" y="367" font-size="11.5" font-weight="600" fill="#111827">DaisyRose-27B (medium)</text>
+  <rect x="245" y="354" width="323" height="18" rx="3" fill="#d97706"/>
+  <text x="576" y="367" font-size="11.5" fill="#111827">150.3s · $0.105 ★</text>
+  <text x="24" y="398" font-size="11.5" font-weight="600" fill="#111827">DaisyRose-27B (xhigh)</text>
+  <rect x="245" y="385" width="347" height="18" rx="3" fill="#d97706"/>
+  <text x="600" y="398" font-size="11.5" fill="#111827">161.6s · $0.126 ★</text>
+  <text x="24" y="429" font-size="11.5" font-weight="600" fill="#111827">Inkling 2 Mini (high) [65K CAP]</text>
+  <rect x="245" y="416" width="383" height="18" rx="3" fill="#dc2626"/>
+  <text x="636" y="429" font-size="11.5" fill="#111827">178.2s · $0.022</text>
+</svg>

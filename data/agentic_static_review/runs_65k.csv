@@ -1,0 +1,14 @@
+model_id,alias,effort,max_tokens,status,wall_seconds,model_calls,output_tokens,reasoning_tokens,reasoning_share_pct,peak_context_tokens,tool_calls,tool_failures,distinct_py_lines,repeated_py_lines,report_chars,total_cost_usd,caught_primary_stub_defect
+local/qwen4-35b-a3b (historical baseline),qwen4_baseline,xhigh,65536,completed,5166.0,31,203893,184845,90.7,240308,52,0,1995,271,15860,,
+mistralai/mistral-5-nano,nano,low,65536,completed,37.3,10,8017,5983,74.6,44993,18,0,2717,3,6506,0.004758,True
+mistralai/mistral-5-nano,nano,high,65536,completed,59.86,13,16021,13834,86.3,63961,23,0,3590,4,6240,0.007786,True
+meta/muse-glimmer-1.5,meta,low,65536,completed,33.51,8,3775,1290,34.2,30980,13,0,1557,16,5603,0.019151,True
+meta/muse-glimmer-1.5,meta,high,65536,completed,80.72,10,10111,6869,67.9,56177,21,0,3205,28,6543,0.039284,True
+radixark/daisyrose-27b,rose,low,65536,completed,61.34,10,9988,5904,59.1,63311,18,0,3497,4,11092,0.052601,False
+radixark/daisyrose-27b,rose,medium,65536,completed,150.27,20,24392,21358,87.6,74330,23,0,3586,4,6703,0.105432,True
+radixark/daisyrose-27b,rose,xhigh,65536,completed,161.56,25,22809,17629,77.3,100537,32,0,4576,6,13283,0.125453,True
+thinkingmachines/inkling-2-mini,ink,low,65536,completed,28.77,11,2267,113,5.0,22630,10,0,1168,2,5774,0.002235,False
+thinkingmachines/inkling-2-mini,ink,high,65536,finish_length,178.23,30,67447,58757,87.1,71754,29,0,3693,5,0,0.02194,False
+qwen/qwen3.8-27b,qwen,low,65536,completed,63.21,11,7366,3527,47.9,66208,19,0,3681,4,10131,0.039574,False
+qwen/qwen3.8-27b,qwen,medium,65536,completed,115.95,16,14876,11804,79.3,74104,21,0,3635,4,7768,0.062289,False
+qwen/qwen3.8-27b,qwen,xhigh,65536,empty_stop,110.1,21,17091,15817,92.5,95565,31,0,5234,8,0,0.069496,False

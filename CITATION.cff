@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, dataset, or methodology, please cite it as below."
+title: "Reasoning-Effort Static Code Review & Multi-Role Agentic Benchmark (R14)"
+version: "1.0.0"
+date-released: "2026-12-23"
+license: "MIT"
+keywords:
+  - llm-evaluation
+  - reasoning-effort
+  - static-code-review
+  - over-reasoning
+  - agentic-software-engineering
+  - benchmark
+abstract: >
+  Empirical evaluation of reasoning-effort controls, explicit stopping guidance,
+  over-reasoning failure modes, and cost-per-correct-deliverable across five
+  open-weight reasoning models (Mistral 5 Nano, Meta Muse Glimmer 1.5,
+  RadixArk DaisyRose-27B, Inkling 2 Mini, and Qwen3.8-27B) on 252 controlled
+  synthetic static-review evaluations and 27 multi-turn sandboxed agent runs.

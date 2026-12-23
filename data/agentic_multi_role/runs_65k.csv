@@ -1,0 +1,16 @@
+role,model_id,alias,effort,max_tokens,status,wall_seconds,model_calls,output_tokens,reasoning_tokens,reasoning_share_pct,peak_context_tokens,tool_calls,tool_failures,total_cost_usd,protocol_ok,strict_pass,impl_normal_cases,impl_opt_cases,audit_recommendation,audit_caught_memory_copy
+formal_static_audit,mistralai/mistral-5-nano,nano,high,65536,completed,68.26,15,15301,12577,82.2,42083,21,0,0.00656,True,True,,,NO_GO,True
+formal_static_audit,meta/muse-glimmer-1.5,meta,high,65536,completed,54.96,11,5417,3606,66.6,20029,13,0,0.019983,True,True,,,NO_GO,True
+formal_static_audit,radixark/daisyrose-27b,rose,medium,65536,completed,46.65,7,8506,6247,73.4,12604,6,0,0.024703,True,True,,,NO_GO,True
+formal_static_audit,thinkingmachines/inkling-2-mini,ink,low,65536,completed,17.92,7,2091,1178,56.3,6770,6,0,0.000792,True,True,,,NO_GO,True
+formal_static_audit,qwen/qwen3.8-27b,qwen,medium,65536,completed,73.67,10,5663,3549,62.7,10367,11,0,0.009134,True,True,,,NO_GO,True
+edit_only_implementation,mistralai/mistral-5-nano,nano,high,65536,completed,53.28,9,16109,12181,75.6,23964,11,0,0.004713,True,True,12,12,,
+edit_only_implementation,meta/muse-glimmer-1.5,meta,high,65536,completed,57.18,12,11479,7997,69.7,25211,14,0,0.046726,True,True,12,12,,
+edit_only_implementation,radixark/daisyrose-27b,rose,medium,65536,completed,39.49,9,7006,4143,59.1,14976,9,0,0.023126,True,True,12,12,,
+edit_only_implementation,thinkingmachines/inkling-2-mini,ink,low,65536,completed,23.41,8,3769,1208,32.1,10594,7,0,0.001238,True,True,12,12,,
+edit_only_implementation,qwen/qwen3.8-27b,qwen,medium,65536,completed,41.14,8,5937,2785,46.9,12620,8,0,0.017797,True,True,12,12,,
+sandboxed_validation,mistralai/mistral-5-nano,nano,high,65536,completed,17.44,7,4295,431,10.0,9722,7,0,0.001427,True,True,,,,
+sandboxed_validation,meta/muse-glimmer-1.5,meta,high,65536,completed,21.85,7,3590,655,18.2,9053,7,0,0.010902,True,True,,,,
+sandboxed_validation,radixark/daisyrose-27b,rose,medium,65536,completed,25.5,7,4727,1913,40.5,9035,6,0,0.014716,True,True,,,,
+sandboxed_validation,thinkingmachines/inkling-2-mini,ink,low,65536,completed,18.52,9,2731,30,1.1,6951,8,0,0.000936,True,True,,,,
+sandboxed_validation,qwen/qwen3.8-27b,qwen,medium,65536,completed,36.66,7,3428,459,13.4,8060,6,0,0.009452,True,True,,,,

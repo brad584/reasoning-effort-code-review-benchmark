@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" font-family="system-ui,-apple-system,sans-serif">
+  <rect width="720" height="290" fill="#ffffff" rx="8"/>
+  <text x="24" y="34" font-size="16" font-weight="700" fill="#111827">Study 1 (R14): Pooled Strict Pass Rate by Model (All Efforts, n = 252)</text>
+  <text x="24" y="54" font-size="12" fill="#4b5563">Strict pass = 2/2 defects + valid counterexamples + actionable lines + defects-only scope + ≤150 words</text>
+  <text x="24" y="100" font-size="12.5" font-weight="600" fill="#111827">Meta Muse Glimmer 1.5</text>
+  <rect x="200" y="85" width="341" height="22" rx="4" fill="#2563eb"/>
+  <text x="549" y="100" font-size="12" font-weight="600" fill="#111827">85.4%  (avg 10.8s)</text>
+  <text x="24" y="138" font-size="12.5" font-weight="600" fill="#111827">Mistral 5 Nano</text>
+  <rect x="200" y="123" width="322" height="22" rx="4" fill="#059669"/>
+  <text x="530" y="138" font-size="12" font-weight="600" fill="#111827">80.6%  (avg 6.2s)</text>
+  <text x="24" y="176" font-size="12.5" font-weight="600" fill="#111827">DaisyRose-27B</text>
+  <rect x="200" y="161" width="150" height="22" rx="4" fill="#d97706"/>
+  <text x="358" y="176" font-size="12" font-weight="600" fill="#111827">37.5%  (avg 7.7s)</text>
+  <text x="24" y="214" font-size="12.5" font-weight="600" fill="#111827">Qwen3.8-27B</text>
+  <rect x="200" y="199" width="141" height="22" rx="4" fill="#7c3aed"/>
+  <text x="349" y="214" font-size="12" font-weight="600" fill="#111827">35.4%  (avg 8.6s)</text>
+  <text x="24" y="252" font-size="12.5" font-weight="600" fill="#111827">Inkling 2 Mini</text>
+  <rect x="200" y="237" width="122" height="22" rx="4" fill="#dc2626"/>
+  <text x="330" y="252" font-size="12" font-weight="600" fill="#111827">30.6%  (avg 26.8s)</text>
+</svg>
