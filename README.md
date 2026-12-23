@@ -8,7 +8,7 @@ An empirical benchmark evaluating **reasoning-effort controls**, **explicit stop
 - **Inkling 2 Mini** (`thinkingmachines/inkling-2-mini`)
 - **Qwen3.8-27B** (`qwen/qwen3.8-27b`)
 
-Compared against a historical local **Qwen4-35B-A3B** baseline across **331 total evaluations** (252 controlled synthetic static-review trials + 12 multi-turn 6,136-LOC static-audit runs + 15 multi-role agentic runs + 52 manually adjudicated pre-fix audit, secondary-verification, and edit-only implementation runs; total OpenRouter spend **$3.23**).
+Compared against a historical local **Qwen4-35B-A3B** baseline across **440 total role evaluations** (252 synthetic R14 + 12 multi-turn 6,136-LOC static audit + 15 multi-role agentic + 52 manually adjudicated Study 4 + 109 Study 5 routing & review-chain role-runs; total OpenRouter spend **$6.87**).
 
 ---
 
@@ -123,6 +123,38 @@ Fifty-two controlled OpenRouter runs (`max_tokens = 65536`, `seed = 314`, zero t
 
 ---
 
+## Study 5 (Stages 5.0–5.4): Evidence-Based Model Routing & Multi-Model Review Chains (`n = 109` role-runs)
+
+Pre-registered, cryptographically frozen protocol comparing **3 homogeneous baselines** (`Arm 1` Nano High, `Arm 2` Glimmer High, `Arm 3` DaisyRose XHigh), **Arm 4 (Evidence-Based Routed with zero role collisions + escalation)**, and **Arm 5 (Fixed Heterogeneous control: `Nano High` impl / `Glimmer High` audit / `DaisyRose XHigh` resolver without escalation)** under uniform `max_tokens = 65536`, `seed = 314`, blinded handoffs, deterministic per-finding `NO_GO` arbitration, and intermediate-revision preservation (`rev0`, `rev1`).
+
+### Track 5A — Closed-Loop `Implement → Audit → (Arbitrate → Repair → Re-Audit)` (`T1–T6`, 72 role-runs, $2.8320)
+
+![Study 5 Routing Efficiency](figures/study5_routing_efficiency.svg)
+
+| Arm | Role Runs | 1st-Pass OK | Verified (`GO` & Oracle OK) | False `GO` | Repairs (`i→c` / `c→i`) | Escaped Sev / Task | Wall Time | Gen Tokens | Cost (USD) | Ver / $ | Ver / Mtok | Ver / hr |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Arm 1 — Homo Nano High** | 18 | 1/6 | 1/6 | 5 | 2 (0 / 0) | 2.33 | 1,804.67s | 477,049 | **$0.1348** | 7.42 | 2.10 | 1.99 |
+| **Arm 2 — Homo Glimmer High** | 15 | 1/6 | **2/6** | 4 | 1 (**1** / 0) | **2.00** | 1,550.87s | **117,814** | $0.4549 | 4.40 | **16.98** | 4.64 |
+| **Arm 3 — Homo DaisyRose XHigh** | 15 | **2/6** | **2/6** | 4 | 1 (0 / 0) | **2.00** | 2,398.81s | 402,679 | $1.4707 | 1.36 | 4.97 | 3.00 |
+| **Arm 4 — Evidence-Based Routed** | 12 | **2/6** | **2/6** | 4 | 0 (0 / 0) | **2.00** | 1,402.30s | 192,697 | $0.6247 | 3.20 | 10.38 | 5.13 |
+| **Arm 5 — Fixed Heterogeneous** | **12** | **2/6** | **2/6** | 4 | 0 (0 / 0) | **2.00** | **863.03s** | 154,334 | **$0.1470** | **13.61** | 12.96 | **8.34** |
+
+### Track 5B — Multi-Model Review-Chain Comparison (6 Buggy + 4 Clean Commits, 37 role-runs)
+
+| Review Arm | Accuracy | Buggy Recall | Clean Specificity | False `NO_GO` | Escaped | Wall Time | Gen Tokens | Cost (USD) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **R1 — Single `Mistral 5 Nano (high)`** | **10/10** | **6/6** | **4/4** | **0** | **0** | 559.1s | 151,369 | **$0.0437** |
+| **R2 — Single `Muse Glimmer 1.5 (high)`** | **10/10** | **6/6** | **4/4** | **0** | **0** | **440.6s** | **55,467** | $0.2102 |
+| **R3 — Single `DaisyRose-27B (xhigh)`** | 9/10 | **6/6** | 3/4 | 1 (`C2`) | **0** | 927.0s | 154,648 | $0.5118 |
+| **R4 — Routed Chain (+`Nano Max` Adjudicator)** | **10/10** | **6/6** | **4/4** | **0** *(rescued `C2`)* | **0** | 1,575.1s | 304,128 | $0.5910 |
+
+### Key Study 5 Findings (Stages 5.2–5.4)
+- **Critical negative finding:** Static-only auditing without test execution missed **84% (21/25)** of failing near-miss implementations in Track 5A (`11/12`, `9/10`, `65/66`), despite achieving **97–100%** accuracy on explicit requirement-level pre-fix defects in Track 5B. Execution-backed validation is non-negotiable in closed-loop implementation pipelines.
+- **Fixed heterogeneous routing (`Arm 5`) won hosted economics & operational speed:** **13.61 ver/$** (**10×** Homogeneous DaisyRose, **4.25×** Arm 4) and **8.34 ver/hr** (**2.8×** faster than Homogeneous DaisyRose). `Arm 2` (`Glimmer High`) achieved the highest token efficiency (**16.98 ver/Mtok**) and produced the sole `incorrect_to_correct` closed-loop repair (`T3`).
+- **Dispute adjudication worked as designed:** In Track 5B, `Mistral 5 Nano (max)` caught a factual Python `memoryview` `'c'`-format error in `DaisyRose XHigh`’s `C2` finding, refuted it, and restored `GO` (`10/10`). *(Held-out confirmation set `H1–H6` — Stage 5.5 — pending.)*
+
+---
+
 ## Repository Contents
 
 - [`METHODOLOGY.md`](METHODOLOGY.md) — Full experimental design, manual adjudication protocol, scoring rubric, error taxonomy, and threats to validity.
@@ -130,5 +162,6 @@ Fifty-two controlled OpenRouter runs (`max_tokens = 65536`, `seed = 314`, zero t
 - [`data/agentic_static_review/runs_65k.csv`](data/agentic_static_review/runs_65k.csv) — Uniform 65K multi-turn static-audit measurements.
 - [`data/agentic_multi_role/runs_65k.csv`](data/agentic_multi_role/runs_65k.csv) — Uniform 65K multi-role Audit/Implementation/Validation measurements.
 - [`data/study4_adjudicated/`](data/study4_adjudicated/) — All 52 manually adjudicated Study 4 runs (`runs_65k.csv`) and 5-configuration cost-adjusted summary (`summary_by_config.csv`).
+- [`data/study5_routing/`](data/study5_routing/) — Study 5 Track 5A dev-set (`track5a_dev_seed314.csv`, `track5a_summary.csv`) and Track 5B review-chain (`track5b_review_chains_seed314.csv`) measurements.
 - [`figures/`](figures/) — Vector SVG charts.
 - [`CITATION.cff`](CITATION.cff) & [`LICENSE`](LICENSE) — MIT License and citation metadata.

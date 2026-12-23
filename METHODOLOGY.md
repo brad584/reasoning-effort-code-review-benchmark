@@ -55,6 +55,13 @@ Each model ran at its best verified working effort from Studies 1–2 (`nano:hig
 - **Tasks:** Five real historical pre-fix static audits (`A1–A5`, 18 core confirmed defects), four secondary-verification cases (`V1a–V1b` with injected false positives + `V2a–V2b` clean post-fix `GO` controls, run on the three primary configs), and three edit-only implementations (`I1–I3`, graded offline via normal & `-O` Python, `tracemalloc` 4 KiB vs 1 MiB delta probes, and `pytest` with `sys.get_int_max_str_digits()` restoration checks).
 - **Manual Adjudication Protocol:** Because permissive regex matching can award false credit when a model mentions a symbol while dismissing it as a non-issue, all 25 audit reports in `A1–A5` were adjudicated manually from full prose. Disputed language-version and runtime claims (Python 3.14 PEP 758 unparenthesized `except A, B:` syntax; `bytes(memoryview)` behavior on non-contiguous views; `json.dumps(..., ensure_ascii=True)` surrogate collisions) were verified directly by executing Python 3.14.
 
+### Study 5 — Evidence-Based Model Routing & Multi-Model Review Chains (Stages 5.0–5.4)
+
+- **Pre-Registered Protocol:** Cryptographically frozen prior to spending inference credits (SHA-256 manifest covering protocol, 12-task immutable registry, 7 offline oracles verified against all 24 positive/negative controls, and zero-cost harness audit).
+- **Five Arms:** Arms 1–3 homogeneous (`Nano High`, `Glimmer High`, `DaisyRose XHigh`), Arm 4 evidence-based routed with strict zero role collisions and post-escalation reassignment, and Arm 5 fixed heterogeneous control (`Nano High` impl / `Glimmer High` audit / `DaisyRose XHigh` resolver without escalation).
+- **Deterministic Arbitration & Intermediate Preservation:** Every auditor `NO_GO` triggers blinded per-finding adjudication (`ALL REFUTED → GO`, `ANY CONFIRMED → REPAIR`, `UNRESOLVED → INCONCLUSIVE`). Every implementation revision (`rev0`, `rev1`) is preserved on disk and graded offline by the frozen oracle after pipeline completion to capture `incorrect_to_correct` and `correct_to_incorrect` transitions.
+- **Track 5B:** Evaluates 3 single-auditor baselines against a routed review chain with blinded `Mistral 5 Nano (max)` dispute adjudication across 6 known-buggy pre-fix commits and 4 known-clean post-fix commits.
+
 ---
 
 ## 3. Scoring Rubric & Operational Definitions
