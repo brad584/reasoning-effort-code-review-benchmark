@@ -8,7 +8,7 @@ An empirical benchmark evaluating **reasoning-effort controls**, **explicit stop
 - **Inkling 2 Mini** (`thinkingmachines/inkling-2-mini`)
 - **Qwen3.8-27B** (`qwen/qwen3.8-27b`)
 
-Compared against a historical local **Qwen4-35B-A3B** baseline across **440 total role evaluations** (252 synthetic R14 + 12 multi-turn 6,136-LOC static audit + 15 multi-role agentic + 52 manually adjudicated Study 4 + 109 Study 5 routing & review-chain role-runs; total OpenRouter spend **$6.87**).
+Compared against a historical local **Qwen4-35B-A3B** baseline across **525 total role evaluations** (252 synthetic R14 + 12 multi-turn 6,136-LOC static audit + 15 multi-role agentic + 52 manually adjudicated Study 4 + 194 Study 5 dev/held-out routing & review-chain role-runs; total OpenRouter spend **$10.79**).
 
 ---
 
@@ -123,21 +123,23 @@ Fifty-two controlled OpenRouter runs (`max_tokens = 65536`, `seed = 314`, zero t
 
 ---
 
-## Study 5 (Stages 5.0–5.4): Evidence-Based Model Routing & Multi-Model Review Chains (`n = 109` role-runs)
+## Study 5 (Stages 5.0–5.5): Evidence-Based Model Routing, Held-Out Confirmation & Review Chains (`n = 194` role-runs)
 
 Pre-registered, cryptographically frozen protocol comparing **3 homogeneous baselines** (`Arm 1` Nano High, `Arm 2` Glimmer High, `Arm 3` DaisyRose XHigh), **Arm 4 (Evidence-Based Routed with zero role collisions + escalation)**, and **Arm 5 (Fixed Heterogeneous control: `Nano High` impl / `Glimmer High` audit / `DaisyRose XHigh` resolver without escalation)** under uniform `max_tokens = 65536`, `seed = 314`, blinded handoffs, deterministic per-finding `NO_GO` arbitration, and intermediate-revision preservation (`rev0`, `rev1`).
 
-### Track 5A — Closed-Loop `Implement → Audit → (Arbitrate → Repair → Re-Audit)` (`T1–T6`, 72 role-runs, $2.8320)
+### Track 5A Combined — 12 Real Tasks (`T1–T6` Dev + `H1–H6` Unseen Held-Out; 60 Pipelines, 157 Role-Runs, $6.7537)
 
 ![Study 5 Routing Efficiency](figures/study5_routing_efficiency.svg)
 
-| Arm | Role Runs | 1st-Pass OK | Verified (`GO` & Oracle OK) | False `GO` | Repairs (`i→c` / `c→i`) | Escaped Sev / Task | Wall Time | Gen Tokens | Cost (USD) | Ver / $ | Ver / Mtok | Ver / hr |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Arm 1 — Homo Nano High** | 18 | 1/6 | 1/6 | 5 | 2 (0 / 0) | 2.33 | 1,804.67s | 477,049 | **$0.1348** | 7.42 | 2.10 | 1.99 |
-| **Arm 2 — Homo Glimmer High** | 15 | 1/6 | **2/6** | 4 | 1 (**1** / 0) | **2.00** | 1,550.87s | **117,814** | $0.4549 | 4.40 | **16.98** | 4.64 |
-| **Arm 3 — Homo DaisyRose XHigh** | 15 | **2/6** | **2/6** | 4 | 1 (0 / 0) | **2.00** | 2,398.81s | 402,679 | $1.4707 | 1.36 | 4.97 | 3.00 |
-| **Arm 4 — Evidence-Based Routed** | 12 | **2/6** | **2/6** | 4 | 0 (0 / 0) | **2.00** | 1,402.30s | 192,697 | $0.6247 | 3.20 | 10.38 | 5.13 |
-| **Arm 5 — Fixed Heterogeneous** | **12** | **2/6** | **2/6** | 4 | 0 (0 / 0) | **2.00** | **863.03s** | 154,334 | **$0.1470** | **13.61** | 12.96 | **8.34** |
+| Arm | Role Runs | 1st-Pass OK | Verified (`GO` & Oracle OK) | False `GO` | False `NO_GO` | True Catch | Repairs (`i→c` / `c→i`) | Escaped Sev / Task | Wall Time | Gen Tokens | Cost (USD) | Ver / $ | Ver / Mtok | Ver / hr |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Arm 1 — Homo Nano High** | 34 | 5/12 | 5/12 | 6 | 0 | 1 | 3 (0 / 0) | 1.67 | 3,050.45s | 740,698 | **$0.2735** | 18.28 | 6.75 | 5.90 |
+| **Arm 2 — Homo Glimmer High** | **27** | 5/12 | **6/12** | 6 | 0 | 0 | 1 (**1** / 0) | **1.50** | 2,108.85s | **178,628** | $0.7371 | 8.14 | **33.59** | 10.24 |
+| **Arm 3 — Homo DaisyRose XHigh** | 39 | 4/12 | 4/12 | 5 | 1 | 2 | 4 (**1** / 0) | 1.75 | 5,311.68s | 812,941 | $3.9552 | 1.01 | 4.92 | 2.71 |
+| **Arm 4 — Evidence-Based Routed** | 30 | 5/12 | **6/12** | 6 | 0 | 0 | 2 (**1** / 0) | **1.50** | 2,629.47s | 339,157 | $1.4637 | 4.10 | 17.69 | 8.21 |
+| **Arm 5 — Fixed Heterogeneous** | **27** | **6/12** | **6/12** | 6 | 0 | 0 | 1 (0 / 0) | **1.50** | **1,594.30s** | 250,401 | **$0.3242** | **18.51** | 23.96 | **13.55** |
+
+*Split breakdown: **Dev `T1–T6`** (30 pipelines, 72 role-runs, `$2.8320`): `rev0` pass `8/30`, Round-0 missed `18/22 (81.8%)`, final verified `9/30`, False `GO` `21/30 (70.0%)`. **Unseen Held-Out `H1–H6`** (30 pipelines, 85 role-runs, `$3.9217`): `rev0` pass `17/30`, Round-0 missed `6/13 (46.2%)`, final verified `18/30`, False `GO` `8/30 (26.7%)`, False `NO_GO` `1` (`Arm 3 | H1`), True Catch `3`. Full per-split tables in `data/study5_routing/track5a_summary.csv` and `track5a_heldout_summary.csv`.*
 
 ### Track 5B — Multi-Model Review-Chain Comparison (10 Underlying Commits: 6 Buggy + 4 Clean; 40 Decisions across 37 Unique Role-Runs)
 
@@ -150,10 +152,11 @@ Pre-registered, cryptographically frozen protocol comparing **3 homogeneous base
 | **R3 — Single `DaisyRose-27B (xhigh)`** | 9/10 | **6/6** | 3/4 | 1 (`C2`) | **0** | 927.0s | 154,648 | $0.5118 |
 | **R4 — Routed Chain (+`Nano Max` Adjudicator)** | **10/10** | **6/6** | **4/4** | **0** *(rescued `C2`)* | **0** | 1,575.1s | 304,128 | $0.5910 |
 
-### Key Study 5 Findings (Stages 5.2–5.4)
-- **Critical negative finding (validation architecture vs. model intelligence):** In Track 5A, `8/30` initial implementations passed first-pass and `22/30` failed; static-only auditors missed **18/22 (81.8%)** failing initial revisions on Round 0 (`4` triggered repair; `1` repaired `incorrect_to_correct`, `3` failed Round 1 and were approved as `GO`), yielding **21/30 (70.0%)** final incorrect approvals (`21/25 = 84.0%` across all failing `rev0+rev1` revisions). Yet the exact same models classified **39/40 (97.5%; 90–100% per arm)** historical review decisions correctly in Track 5B. Static review of newly generated near-miss code (`11/12`, `9/10`, `65/66`) cannot substitute for execution-backed validation.
-- **Fixed heterogeneous routing (`Arm 5`) won hosted economics & operational speed:** **13.61 ver/$** (**10×** Homogeneous DaisyRose, **4.25×** Arm 4 — 76.5% lower cost than Arm 4 at equal verified count) and **8.34 ver/hr** (**2.8×** faster than Homogeneous DaisyRose). `Arm 2` (`Glimmer High`) achieved the highest token efficiency (**16.98 ver/Mtok**) and produced the sole `incorrect_to_correct` repair (`T3`). *Scope note: neither Arm 4 nor Arm 5 triggered repairs in Stage 5.2 (12 role-runs = 6 implementations + 6 audits), so Stage 5.2 evaluated initial allocation policies while their escalation/arbitration paths remained unexercised.*
-- **Dispute adjudication worked as designed:** In Track 5B, `Mistral 5 Nano (max)` caught a factual Python `memoryview` `'c'`-format error in `DaisyRose XHigh`’s `C2` finding, refuted it, and restored `GO` (`10/10`). *(Held-out confirmation set `H1–H6` — Stage 5.5 — in progress.)*
+### Key Study 5 Findings (Stages 5.2–5.5, Dev + Held-Out)
+- **Critical negative finding (validation architecture vs. model intelligence):** Across all **60 closed-loop pipelines** (`T1–T6` + `H1–H6`), `25/60` passed Round 0 and `35/60` failed Round 0; static-only auditors missed **24/35 (68.6%)** failing initial revisions on Round 0 (`18/22 = 81.8%` on Dev; `6/13 = 46.2%` on Held-Out), producing **29/60 (48.3%)** final incorrect approvals (`False GO`) — whereas the same models classified **39/40 (97.5%; 90–100% per arm)** historical review decisions correctly in Track 5B. Static review of newly generated code cannot substitute for execution-backed validation.
+- **Fixed heterogeneous routing (`Arm 5`) won hosted economics & operational speed on BOTH splits:** **6/12 verified** (tied #1, including **6/12** first-pass — highest of any arm!), **18.51 ver/$** (**18.3×** Homogeneous DaisyRose, **4.5×** Arm 4 — **77.9% lower cost** than Arm 4 at identical verified count and escaped severity), and **13.55 ver/hr** (**3.3× faster** than Homogeneous DaisyRose).
+- **Token efficiency & local deployment (`Arm 2`):** `Homogeneous Glimmer High` tied #1 in verified deliverables (**6/12**) while generating **4.5× fewer tokens** than DaisyRose and **4.1× fewer** than Nano (**33.59 ver/Mtok** overall; **65.77 ver/Mtok** on unseen `H1–H6`).
+- **Held-out arbitration & failure modes:** `Arm 4` achieved an `incorrect_to_correct` closed-loop repair on unseen `H5` (`rev0=0 → rev1=1`), while `Arm 3` (`Homo DaisyRose XHigh`) produced the sole unnecessary rejection (`False NO_GO` on `H1`, rejecting its own working `rev1=1` fix) and finished last overall (**4/12 verified**, **$3.9552**). In Track 5B, `Mistral 5 Nano (max)` refuted `DaisyRose XHigh`’s factual `'c'`-format `memoryview` error on `C2` and restored `GO` (`10/10`).
 
 ---
 
@@ -164,6 +167,6 @@ Pre-registered, cryptographically frozen protocol comparing **3 homogeneous base
 - [`data/agentic_static_review/runs_65k.csv`](data/agentic_static_review/runs_65k.csv) — Uniform 65K multi-turn static-audit measurements.
 - [`data/agentic_multi_role/runs_65k.csv`](data/agentic_multi_role/runs_65k.csv) — Uniform 65K multi-role Audit/Implementation/Validation measurements.
 - [`data/study4_adjudicated/`](data/study4_adjudicated/) — All 52 manually adjudicated Study 4 runs (`runs_65k.csv`) and 5-configuration cost-adjusted summary (`summary_by_config.csv`).
-- [`data/study5_routing/`](data/study5_routing/) — Study 5 Track 5A dev-set (`track5a_dev_seed314.csv`, `track5a_summary.csv`) and Track 5B review-chain (`track5b_review_chains_seed314.csv`) measurements.
+- [`data/study5_routing/`](data/study5_routing/) — Study 5 Track 5A dev-set (`track5a_dev_seed314.csv`, `track5a_summary.csv`), unseen held-out confirmation (`track5a_heldout_seed314.csv`, `track5a_heldout_summary.csv`), combined 12-task summary (`track5a_combined12_summary.csv`), and Track 5B review-chain (`track5b_review_chains_seed314.csv`) measurements.
 - [`figures/`](figures/) — Vector SVG charts.
 - [`CITATION.cff`](CITATION.cff) & [`LICENSE`](LICENSE) — MIT License and citation metadata.

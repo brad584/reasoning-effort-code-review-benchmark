@@ -1,0 +1,6 @@
+arm,tasks,role_runs,first_pass_ok,verified_deliverables,false_go,false_nogo,true_catch,incorrect_to_correct,correct_to_incorrect,escaped_severity_per_task,total_wall_s,total_tokens,total_cost_usd,verified_per_dollar,verified_per_mtok,verified_per_hour
+arm1_homo_nano,12,34,5,5,6,0,1,0,0,1.67,3050.45,740698,0.273543,18.28,6.75,5.9
+arm2_homo_glimmer,12,27,5,6,6,0,0,1,0,1.5,2108.85,178628,0.737137,8.14,33.59,10.24
+arm3_homo_daisy,12,39,4,4,5,1,2,1,0,1.75,5311.68,812941,3.955216,1.01,4.92,2.71
+arm4_routed,12,30,5,6,6,0,0,1,0,1.5,2629.47,339157,1.463676,4.1,17.69,8.21
+arm5_fixed_hetero,12,27,6,6,6,0,0,0,0,1.5,1594.3,250401,0.324163,18.51,23.96,13.55
