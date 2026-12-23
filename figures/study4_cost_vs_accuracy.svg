@@ -7,7 +7,7 @@
   <text x="246" y="96" font-size="11.5" fill="#111827">$0.0625  |  Audit 17/18 (1 FP)  |  Impl 2/3 (9/10 I2)</text>
   <text x="24" y="134" font-size="12" font-weight="600" fill="#111827">Mistral 5 Nano (max)</text>
   <rect x="215" y="119" width="40" height="22" rx="4" fill="#10b981"/>
-  <text x="263" y="134" font-size="11.5" fill="#111827">$0.1075  |  Audit 16/18 (0 FP)  |  Impl 2/3 (9/10 I2)</text>
+  <text x="263" y="134" font-size="11.5" fill="#111827">$0.1076  |  Audit 16/18 (0 FP)  |  Impl 2/3 (9/10 I2)</text>
   <text x="24" y="172" font-size="12" font-weight="600" fill="#111827">Muse Glimmer 1.5 (high)</text>
   <rect x="215" y="157" width="99" height="22" rx="4" fill="#2563eb"/>
   <text x="322" y="172" font-size="11.5" fill="#111827">$0.2624  |  Audit 18/18 (1 FP)  |  Impl 1/3</text>
@@ -16,5 +16,5 @@
   <text x="372" y="210" font-size="11.5" fill="#111827">$0.3944  |  Audit 15/18 (2 FP)  |  Impl 2/3 (8/10 I2)</text>
   <text x="24" y="248" font-size="12" font-weight="600" fill="#111827">DaisyRose-27B (xhigh)</text>
   <rect x="215" y="233" width="290" height="22" rx="4" fill="#d97706"/>
-  <text x="513" y="248" font-size="11.5" fill="#111827">$0.7639  |  Audit 15/18 (1 FP)  |  Impl 3/3 (10/10 I2)</text>
+  <text x="513" y="248" font-size="11.5" fill="#111827">$0.7640  |  Audit 15/18 (1 FP)  |  Impl 3/3 (10/10 I2)</text>
 </svg>

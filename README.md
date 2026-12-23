@@ -110,11 +110,11 @@ Fifty-two controlled OpenRouter runs (`max_tokens = 65536`, `seed = 314`, zero t
 
 | Configuration | Focused Audits (`A1–A5`, 18 core) | Audit Cost / Defect | Edit-Only Impl (`I1–I3`) | Impl Cost / Pass | Secondary Verif. (`V1–V2`) | 8-Case Wall / Cost |
 |---|---:|---:|---:|---:|---:|---:|
-| **Mistral 5 Nano (`high`)** | **17/18** (1 FP) | **$0.0030** | 2/3 *(7/7, 9/10, 38/38)* | **$0.0055** | 3/4 *(2/2 FP, 1/2 GO)* | 1,078s · **$0.0625** |
-| **Mistral 5 Nano (`max`)** | 16/18 (**0 FP**) | $0.0047 | 2/3 *(7/7, 9/10, 42/42)* | $0.0159 | — | 1,628s · $0.1075 |
-| **Muse Glimmer 1.5 (`high`)** | **18/18** (1 FP) | $0.0100 | 1/3 *(7/7, 9/10, 156/161)* | $0.0824 | **4/4** *(2/2 FP, 2/2 GO)* | **593s** · $0.2624 |
-| **DaisyRose-27B (`medium`)** | 15/18 (2 FP) | $0.0205 | 2/3 *(7/7, 8/10, 61/61)* | $0.0434 | — | 703s · $0.3944 |
-| **DaisyRose-27B (`xhigh`)** | 15/18 (1 FP) | $0.0351 | **3/3** *(7/7, **10/10**, 77/77)* | $0.0791 | **4/4** *(6/8 missed, 2/2 GO)* | 1,417s · $0.7639 |
+| **Mistral 5 Nano (`high`)** | **17/18** (1 FP) | **$0.0030** | 2/3 *(7/7, 9/10, 38/38)* | **$0.0055** | 3/4 *(2/2 FP, 1/2 GO)* | 1,077.65s · **$0.0625** |
+| **Mistral 5 Nano (`max`)** | 16/18 (**0 FP**) | $0.0047 | 2/3 *(7/7, 9/10, 42/42)* | $0.0159 | — | 1,828.17s · $0.1076 |
+| **Muse Glimmer 1.5 (`high`)** | **18/18** (1 FP) | $0.0100 | 1/3 *(7/7, 9/10, 156/161)* | $0.0824 | **4/4** *(2/2 FP, 2/2 GO)* | **593.68s** · $0.2624 |
+| **DaisyRose-27B (`medium`)** | 15/18 (2 FP) | $0.0205 | 2/3 *(7/7, 8/10, 61/61)* | $0.0434 | — | 703.61s · $0.3944 |
+| **DaisyRose-27B (`xhigh`)** | 15/18 (1 FP) | $0.0351 | **3/3** *(7/7, **10/10**, 77/77)* | $0.0791 | **4/4** *(6/8 missed, 2/2 GO)* | 1,416.26s · $0.7640 |
 
 ### Key Study 4 Takeaways (Cost-Adjusted)
 - **Manual adjudication mattered:** Two models (`DaisyRose xhigh`/`medium`, `Mistral high`) falsely flagged valid Python 3.14 PEP 758 `except A, B:` syntax as a `SyntaxError` (`Mistral max` and `Muse Glimmer high` avoided this); `Muse Glimmer high` and `DaisyRose medium` falsely claimed `bytes(memoryview)` raises `TypeError`/`BufferError` on non-contiguous views (it succeeds via an $O(N)$ copy).
