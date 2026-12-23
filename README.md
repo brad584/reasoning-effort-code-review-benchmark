@@ -8,7 +8,7 @@ An empirical benchmark evaluating **reasoning-effort controls**, **explicit stop
 - **Inkling 2 Mini** (`thinkingmachines/inkling-2-mini`)
 - **Qwen3.8-27B** (`qwen/qwen3.8-27b`)
 
-Compared against a historical local **Qwen4-35B-A3B** baseline across **525 total role evaluations** (252 synthetic R14 + 12 multi-turn 6,136-LOC static audit + 15 multi-role agentic + 52 manually adjudicated Study 4 + 194 Study 5 dev/held-out routing & review-chain role-runs; total OpenRouter spend **$10.79**).
+Compared against a historical local **Qwen4-35B-A3B** baseline across **6 studies** (252 synthetic R14 + 12 multi-turn 6,136-LOC static audit + 15 multi-role agentic + 52 manually adjudicated Study 4 + 194 Study 5 routing & review-chain role-runs + 108 randomized Study 6 execution-backed pipelines; total OpenRouter spend **$18.03**).
 
 ---
 
@@ -160,6 +160,29 @@ Pre-registered, cryptographically frozen protocol comparing **3 homogeneous base
 
 ---
 
+## Study 6: Execution-Backed Engineering Verification (`n = 144` Paired Pipelines: 36 Study 5 Baselines + 108 New Randomized Runs)
+
+Controlled paired evaluation isolating **validation architecture** across the top 3 Study 5 configurations (`Mistral 5 Nano High`, `Muse Glimmer 1.5 High`, and `Fixed Heterogeneous`: `Nano High` impl / `Glimmer High` validator) and all 12 tasks (`T1–T6` + `H1–H6`). All 4 strategies start from the **identical 36 saved Study 5 initial implementations (`rev0`)**, enforce a standardized **1-repair budget (`rev0 → rev1`)**, randomize execution order (`schedule_seed = 314`), and keep the final evaluation oracle **strictly hidden** from the executable-validation agent. Total actual incremental OpenRouter spend: **$7.2354**.
+
+![Study 6 Validation Strategies](figures/study6_validation_strategies.svg)
+
+### Pooled Results by Validation Strategy (`data/study6_exec_verification/summary_by_strategy.csv`, `n = 36` each)
+
+| Strategy | Verified (`GO` & Oracle OK) | `False GO` | `False NO_GO` | True Catch | Repairs (`i→c` / `c→i`) | Escaped Sev / Task | Standalone Cost | Actual Inc. Spend | Wall (Bash Overhead) | Ver / $ | Ver / Mtok |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **S0 — Static only (Study 5)** | 17/36 (47.2%) | 18 (50.0%) | 0 | 1 | 1 / **0** | 1.56 | $1.3348 | $0.0000 | 6,753.6s (0.0s) | 12.74 | 14.53 |
+| **S1 — Execution only** | 17/36 (47.2%) | 8 (22.2%) | 6 | 5 | **7** / **0** | **1.08** | $2.9385 | $2.2924 | 14,026.4s (1,797.1s) | 5.79 | 9.64 |
+| **S2 — Static → Execution** | **19/36 (52.8%)** | 7 (19.4%) | 4 | 6 | **7** / **0** | **1.08** | $3.7922 | $2.4574 | 16,793.2s (1,674.6s) | 5.01 | 8.38 |
+| **S3 — Execution → Static** | 17/36 (47.2%) | **4 (11.1%)** | 4 | **11** | 5 / **0** | 1.25 | $3.3285 | $2.4857 | 14,484.0s (1,675.3s) | 5.11 | 9.01 |
+
+### Strategy × Configuration Highlights (`data/study6_exec_verification/summary_by_config_strategy.csv`, `n = 12` each)
+
+- **Best overall system across all 6 studies — `Fixed Heterogeneous` + `S2 (Static → Execution)`:** **8/12 (66.7%) verified deliverables**, **0 `False NO_GO`s across all 36 `S1/S2/S3` runs**, **0 lost deliverables**, repaired both `T4` (2D `memoryview` $O(1)$) and `T6` (S10 recovery), and reduced escaped severity/task by **33%** (`1.50 → 1.00`) for **$1.1455** ($0.143/verified deliverable). Under **`S3 (Execution → Static)`**, `Fixed Heterogeneous` cut `False GO` by **67%** (`6 → 2`) with **3 True Catches** and **0 `False NO_GO`**.
+- **Why heterogeneous separation matters for execution validation:** When `Mistral 5 Nano High` validated its own code (`nano`), it achieved **0 `False GO`** in `S3` (**5 True Catches**), but suffered **3–4 `False NO_GO`s** (`H1/H2/H3/H5`) from buggy/timing-out validator scripts (180–330s bash overhead). Pairing `Nano High` (implementer) with `Muse Glimmer 1.5 High` (executable validator) eliminated **100% of `False NO_GO`s** while raising verified delivery to **8/12**.
+- **Answer to Study 6’s primary research question:** **Yes.** Independent execution evidence cut `False GO` by up to **78%** (`50.0% → 11.1%`), raised closed-loop repairs **7×** (`1 → 7`, with **0 `correct → incorrect` regressions** across all 108 runs), and improved engineering reliability far more than higher reasoning effort or more expensive models under static-only review.
+
+---
+
 ## Repository Contents
 
 - [`METHODOLOGY.md`](METHODOLOGY.md) — Full experimental design, manual adjudication protocol, scoring rubric, error taxonomy, and threats to validity.
@@ -168,5 +191,6 @@ Pre-registered, cryptographically frozen protocol comparing **3 homogeneous base
 - [`data/agentic_multi_role/runs_65k.csv`](data/agentic_multi_role/runs_65k.csv) — Uniform 65K multi-role Audit/Implementation/Validation measurements.
 - [`data/study4_adjudicated/`](data/study4_adjudicated/) — All 52 manually adjudicated Study 4 runs (`runs_65k.csv`) and 5-configuration cost-adjusted summary (`summary_by_config.csv`).
 - [`data/study5_routing/`](data/study5_routing/) — Study 5 Track 5A dev-set (`track5a_dev_seed314.csv`, `track5a_summary.csv`), unseen held-out confirmation (`track5a_heldout_seed314.csv`, `track5a_heldout_summary.csv`), combined 12-task summary (`track5a_combined12_summary.csv`), and Track 5B review-chain (`track5b_review_chains_seed314.csv`) measurements.
+- [`data/study6_exec_verification/`](data/study6_exec_verification/) — All 144 paired Study 6 pipelines (`runs_144.csv`), pooled strategy summary (`summary_by_strategy.csv`), and strategy × configuration summary (`summary_by_config_strategy.csv`).
 - [`figures/`](figures/) — Vector SVG charts.
 - [`CITATION.cff`](CITATION.cff) & [`LICENSE`](LICENSE) — MIT License and citation metadata.

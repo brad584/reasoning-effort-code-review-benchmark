@@ -62,6 +62,12 @@ Each model ran at its best verified working effort from Studies 1–2 (`nano:hig
 - **Deterministic Arbitration & Intermediate Preservation:** Every auditor `NO_GO` triggers blinded per-finding adjudication (`ALL REFUTED → GO`, `ANY CONFIRMED → REPAIR`, `UNRESOLVED → INCONCLUSIVE`). Every implementation revision (`rev0`, `rev1`) is preserved on disk and graded offline by the frozen oracle after pipeline completion to capture `incorrect_to_correct` and `correct_to_incorrect` transitions.
 - **Track 5B:** Evaluates 3 single-auditor baselines against a routed review chain with blinded `Mistral 5 Nano (max)` dispute adjudication across 6 known-buggy pre-fix commits and 4 known-clean post-fix commits.
 
+### Study 6 — Execution-Backed Engineering Verification (`n = 144` Paired Pipelines)
+
+- **Paired Design & Randomization:** Reuses the identical 36 saved Study 5 initial implementations (`rev0`) across 3 top configurations (`Nano High`, `Glimmer High`, `Fixed Heterogeneous`) and 12 tasks (`T1–T6` dev + `H1–H6` held-out), comparing `S0` (Static only), `S1` (Execution only), `S2` (Static → Execution), and `S3` (Execution → Static). All 108 new pipelines executed in a frozen randomized order (`schedule_seed = 314`) with a standardized 1-repair budget (`rev0 → rev1`).
+- **Hidden-Oracle Isolation:** The executable-validation agent runs inside a locked read-only copy of the candidate repo plus a private writable `$SCRATCH` directory with strict path blocking preventing access to the frozen final evaluation oracles or reference fix commits.
+- **Cost & Overhead Accounting:** Records both actual incremental OpenRouter spend (`$7.2354`) and standalone equivalent pipeline cost, plus separate shell execution overhead (`exec_bash_seconds`).
+
 ---
 
 ## 3. Scoring Rubric & Operational Definitions

@@ -1,0 +1,5 @@
+strategy,pipelines,verified,verified_pct,false_go,false_go_pct,false_nogo,true_catch,incorrect_to_correct,correct_to_incorrect,escaped_severity_per_task,standalone_cost_usd,incremental_cost_usd,standalone_wall_s,exec_bash_seconds,standalone_tokens,verified_per_dollar,verified_per_mtok
+S0_static_only,36,17,47.2,18,50.0,0,1,1,0,1.56,1.334843,0.0,6753.6,0.0,1169727,12.74,14.53
+S1_exec_only,36,17,47.2,8,22.2,6,5,7,0,1.08,2.938477,2.292382,14026.36,1797.07,1764111,5.79,9.64
+S2_static_then_exec,36,19,52.8,7,19.4,4,6,7,0,1.08,3.7922,2.457357,16793.21,1674.58,2267439,5.01,8.38
+S3_exec_then_static,36,17,47.2,4,11.1,4,11,5,0,1.25,3.328533,2.485679,14484.03,1675.35,1886007,5.11,9.01

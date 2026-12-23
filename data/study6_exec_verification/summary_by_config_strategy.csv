@@ -1,0 +1,13 @@
+config,strategy,pipelines,verified,verified_pct,false_go,false_go_pct,false_nogo,true_catch,incorrect_to_correct,correct_to_incorrect,escaped_severity_per_task,standalone_cost_usd,incremental_cost_usd,standalone_wall_s,exec_bash_seconds,standalone_tokens,verified_per_dollar,verified_per_mtok
+nano,S0_static_only,12,5,41.7,6,50.0,0,1,0,0,1.67,0.273543,0.0,3050.45,0.0,740698,18.28,6.75
+nano,S1_exec_only,12,4,33.3,2,16.7,4,2,3,0,1.0,0.389914,0.297217,5629.33,1343.17,955155,10.26,4.19
+nano,S2_static_then_exec,12,4,33.3,2,16.7,3,3,2,0,1.25,0.502568,0.229025,6934.66,1070.51,1304710,7.96,3.07
+nano,S3_exec_then_static,12,3,25.0,0,0.0,4,5,2,0,1.25,0.426132,0.315651,5632.59,1233.74,1005061,7.04,2.98
+glimmer,S0_static_only,12,6,50.0,6,50.0,0,0,1,0,1.5,0.737137,0.0,2108.85,0.0,178628,8.14,33.59
+glimmer,S1_exec_only,12,6,50.0,3,25.0,2,1,3,0,1.0,1.638477,1.163389,5640.78,259.79,389524,3.66,15.4
+glimmer,S2_static_then_exec,12,7,58.3,2,16.7,1,2,3,0,1.0,2.144167,1.40703,6197.48,340.52,476664,3.26,14.69
+glimmer,S3_exec_then_static,12,7,58.3,2,16.7,0,3,2,0,1.25,1.76831,1.217191,4076.96,195.95,413732,3.96,16.92
+fixed_hetero,S0_static_only,12,6,50.0,6,50.0,0,0,0,0,1.5,0.324163,0.0,1594.3,0.0,250401,18.51,23.96
+fixed_hetero,S1_exec_only,12,7,58.3,3,25.0,0,2,1,0,1.25,0.910086,0.831776,2756.25,194.11,419432,7.69,16.69
+fixed_hetero,S2_static_then_exec,12,8,66.7,3,25.0,0,1,2,0,1.0,1.145465,0.821302,3661.07,263.55,486065,6.98,16.46
+fixed_hetero,S3_exec_then_static,12,7,58.3,2,16.7,0,3,1,0,1.25,1.134091,0.952837,4774.48,245.65,467214,6.17,14.98

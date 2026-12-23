@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 265" font-family="system-ui,-apple-system,sans-serif">
+  <rect width="780" height="265" fill="#ffffff" rx="8"/>
+  <text x="24" y="32" font-size="16" font-weight="700" fill="#111827">Study 6 (n = 144 Paired Pipelines): False-GO Rate by Validation Strategy</text>
+  <text x="24" y="52" font-size="12" fill="#4b5563">Identical 36 initial implementations (3 configs × 12 tasks), standardized 1-repair budget, hidden final oracle</text>
+  <text x="24" y="96" font-size="12" font-weight="600" fill="#111827">S0: Static Only (Study 5)</text>
+  <rect x="225" y="81" width="325" height="22" rx="4" fill="#dc2626"/>
+  <text x="558" y="96" font-size="11.5" fill="#111827">50.0% False GO (18/36) · 17/36 ver · 1 TC · 1 i→c</text>
+  <text x="24" y="138" font-size="12" font-weight="600" fill="#111827">S1: Execution Only</text>
+  <rect x="225" y="123" width="144" height="22" rx="4" fill="#f59e0b"/>
+  <text x="377" y="138" font-size="11.5" fill="#111827">22.2% False GO (8/36) · 17/36 ver · 5 TC · 7 i→c</text>
+  <text x="24" y="180" font-size="12" font-weight="600" fill="#111827">S2: Static → Execution</text>
+  <rect x="225" y="165" width="126" height="22" rx="4" fill="#2563eb"/>
+  <text x="359" y="180" font-size="11.5" fill="#111827">19.4% False GO (7/36) · 19/36 ver · 6 TC · 7 i→c</text>
+  <text x="24" y="222" font-size="12" font-weight="600" fill="#111827">S3: Execution → Static</text>
+  <rect x="225" y="207" width="72" height="22" rx="4" fill="#059669"/>
+  <text x="305" y="222" font-size="11.5" fill="#111827">11.1% False GO (4/36) · 17/36 ver · 11 TC · 5 i→c</text>
+</svg>
