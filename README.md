@@ -8,7 +8,7 @@ An empirical benchmark evaluating **reasoning-effort controls**, **explicit stop
 - **Inkling 2 Mini** (`thinkingmachines/inkling-2-mini`)
 - **Qwen3.8-27B** (`qwen/qwen3.8-27b`)
 
-Compared against a historical local **Qwen4-35B-A3B** baseline across **279 total evaluations** (252 controlled synthetic static-review trials + 12 multi-turn 6,136-LOC static-audit runs + 15 multi-role agentic runs; total OpenRouter spend **$1.13**).
+Compared against a historical local **Qwen4-35B-A3B** baseline across **331 total evaluations** (252 controlled synthetic static-review trials + 12 multi-turn 6,136-LOC static-audit runs + 15 multi-role agentic runs + 52 manually adjudicated pre-fix audit, secondary-verification, and edit-only implementation runs; total OpenRouter spend **$3.23**).
 
 ---
 
@@ -102,11 +102,33 @@ Three distinct real-world agent roles at each model's best verified effort (`max
 
 ---
 
+## Study 4: Manually Adjudicated Pre-Fix Audits, Secondary Verification & Effort-Tier Implementations (`n = 52`)
+
+Fifty-two controlled OpenRouter runs (`max_tokens = 65536`, `seed = 314`, zero truncations) across **5 real historical pre-fix static audits (`A1–A5`, 18 core defects)**, **4 secondary-verification tests (`V1a–V2b`: injected FP refutation + post-fix `GO` specificity)**, and **3 edit-only implementations (`I1–I3`, graded offline under normal & `-O` Python, `tracemalloc`, and `pytest`)**. All audit defect classifications were **manually adjudicated from full prose** (zero regex scoring), with disputed Python 3.14 claims verified by execution (`data/study4_adjudicated/runs_65k.csv`, `summary_by_config.csv`).
+
+![Study 4 Cost vs Accuracy](figures/study4_cost_vs_accuracy.svg)
+
+| Configuration | Focused Audits (`A1–A5`, 18 core) | Audit Cost / Defect | Edit-Only Impl (`I1–I3`) | Impl Cost / Pass | Secondary Verif. (`V1–V2`) | 8-Case Wall / Cost |
+|---|---:|---:|---:|---:|---:|---:|
+| **Mistral 5 Nano (`high`)** | **17/18** (1 FP) | **$0.0030** | 2/3 *(7/7, 9/10, 38/38)* | **$0.0055** | 3/4 *(2/2 FP, 1/2 GO)* | 1,078s · **$0.0625** |
+| **Mistral 5 Nano (`max`)** | 16/18 (**0 FP**) | $0.0047 | 2/3 *(7/7, 9/10, 42/42)* | $0.0159 | — | 1,628s · $0.1075 |
+| **Muse Glimmer 1.5 (`high`)** | **18/18** (1 FP) | $0.0100 | 1/3 *(7/7, 9/10, 156/161)* | $0.0824 | **4/4** *(2/2 FP, 2/2 GO)* | **593s** · $0.2624 |
+| **DaisyRose-27B (`medium`)** | 15/18 (2 FP) | $0.0205 | 2/3 *(7/7, 8/10, 61/61)* | $0.0434 | — | 703s · $0.3944 |
+| **DaisyRose-27B (`xhigh`)** | 15/18 (1 FP) | $0.0351 | **3/3** *(7/7, **10/10**, 77/77)* | $0.0791 | **4/4** *(6/8 missed, 2/2 GO)* | 1,417s · $0.7639 |
+
+### Key Study 4 Takeaways (Cost-Adjusted)
+- **Manual adjudication mattered:** Two models (`DaisyRose xhigh`/`medium`, `Mistral high`) falsely flagged valid Python 3.14 PEP 758 `except A, B:` syntax as a `SyntaxError` (`Mistral max` and `Muse Glimmer high` avoided this); `Muse Glimmer high` and `DaisyRose medium` falsely claimed `bytes(memoryview)` raises `TypeError`/`BufferError` on non-contiguous views (it succeeds via an $O(N)$ copy).
+- **Effort scaling on DaisyRose:** `xhigh` was genuinely required for **10/10** on `I2` (CPython 2D non-contiguous `memoryview` $O(1)$ hashing) — `medium` dropped to `8/10` and added a second audit FP.
+- **Role-specialized OpenRouter routing:** **Mistral 5 Nano (`high`)** delivers the best cost-per-deliverable for routine implementation ($0.0055/pass) and first-pass audits ($0.0030/defect); **Muse Glimmer 1.5 (`high`)** is the fastest, most accurate secondary verifier (4/4 at $0.033/pass, 18/18 focused audit recall); **DaisyRose-27B (`xhigh`)** is justified when escalated to deep multi-file security audits (Study 2 unique HIGH pickle-RCE) or complex low-level CPython/memory implementations (sole 3/3 pass at $0.079/pass).
+
+---
+
 ## Repository Contents
 
-- [`METHODOLOGY.md`](METHODOLOGY.md) — Full experimental design, scoring rubric, error taxonomy, and threats to validity.
+- [`METHODOLOGY.md`](METHODOLOGY.md) — Full experimental design, manual adjudication protocol, scoring rubric, error taxonomy, and threats to validity.
 - [`data/r14_synthetic/`](data/r14_synthetic/) — `models.csv`, `arms.csv`, and all 252 raw evaluations in `trials.csv`.
 - [`data/agentic_static_review/runs_65k.csv`](data/agentic_static_review/runs_65k.csv) — Uniform 65K multi-turn static-audit measurements.
 - [`data/agentic_multi_role/runs_65k.csv`](data/agentic_multi_role/runs_65k.csv) — Uniform 65K multi-role Audit/Implementation/Validation measurements.
+- [`data/study4_adjudicated/`](data/study4_adjudicated/) — All 52 manually adjudicated Study 4 runs (`runs_65k.csv`) and 5-configuration cost-adjusted summary (`summary_by_config.csv`).
 - [`figures/`](figures/) — Vector SVG charts.
 - [`CITATION.cff`](CITATION.cff) & [`LICENSE`](LICENSE) — MIT License and citation metadata.

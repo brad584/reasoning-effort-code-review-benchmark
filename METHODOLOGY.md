@@ -49,6 +49,12 @@ Each model ran at its best verified working effort from Studies 1–2 (`nano:hig
 2. **Edit-Only Implementation (no shell):** Fresh disposable repo copy per model with protected paths. Must follow `get_task_context` → `claim_task` → create a single stdlib-only, `assert`-free module → `save_checkpoint` → `submit_result`. Graded blindly via an independent 12-case edge-case test suite under both `python -I -B` and `python -I -B -O`.
 3. **Sandboxed Validation (read-only repo + writable `/tmp` scratch):** Must write an independent stdlib test harness in `$SCRATCH`, execute it against the locked read-only module under both normal and `-O` Python, save raw evidence via `save_checkpoint`, and obey the prohibition against calling `submit_result`.
 
+### Study 4 — Manually Adjudicated Pre-Fix Audits, Secondary Verification & Effort-Tier Implementations (`n = 52`)
+
+- **Configurations:** Five OpenRouter configurations at uniform `max_tokens = 65536`, `seed = 314`, `max_calls = 35`: `mistralai/mistral-5-nano` (`high`, `max`), `meta/muse-glimmer-1.5` (`high`), and `radixark/daisyrose-27b` (`medium`, `xhigh`).
+- **Tasks:** Five real historical pre-fix static audits (`A1–A5`, 18 core confirmed defects), four secondary-verification cases (`V1a–V1b` with injected false positives + `V2a–V2b` clean post-fix `GO` controls, run on the three primary configs), and three edit-only implementations (`I1–I3`, graded offline via normal & `-O` Python, `tracemalloc` 4 KiB vs 1 MiB delta probes, and `pytest` with `sys.get_int_max_str_digits()` restoration checks).
+- **Manual Adjudication Protocol:** Because permissive regex matching can award false credit when a model mentions a symbol while dismissing it as a non-issue, all 25 audit reports in `A1–A5` were adjudicated manually from full prose. Disputed language-version and runtime claims (Python 3.14 PEP 758 unparenthesized `except A, B:` syntax; `bytes(memoryview)` behavior on non-contiguous views; `json.dumps(..., ensure_ascii=True)` surrogate collisions) were verified directly by executing Python 3.14.
+
 ---
 
 ## 3. Scoring Rubric & Operational Definitions
