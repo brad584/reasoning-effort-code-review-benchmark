@@ -139,9 +139,11 @@ Pre-registered, cryptographically frozen protocol comparing **3 homogeneous base
 | **Arm 4 — Evidence-Based Routed** | 12 | **2/6** | **2/6** | 4 | 0 (0 / 0) | **2.00** | 1,402.30s | 192,697 | $0.6247 | 3.20 | 10.38 | 5.13 |
 | **Arm 5 — Fixed Heterogeneous** | **12** | **2/6** | **2/6** | 4 | 0 (0 / 0) | **2.00** | **863.03s** | 154,334 | **$0.1470** | **13.61** | 12.96 | **8.34** |
 
-### Track 5B — Multi-Model Review-Chain Comparison (6 Buggy + 4 Clean Commits, 37 role-runs)
+### Track 5B — Multi-Model Review-Chain Comparison (10 Underlying Commits: 6 Buggy + 4 Clean; 40 Decisions across 37 Unique Role-Runs)
 
-| Review Arm | Accuracy | Buggy Recall | Clean Specificity | False `NO_GO` | Escaped | Wall Time | Gen Tokens | Cost (USD) |
+*Actual OpenRouter expenditure: **$0.8087** (30 single-auditor runs = `$0.7656` + 7 `Nano Max` adjudications = `$0.0430`). Standalone equivalent pipeline cost sum across all four rows = **$1.3567** because `R4` reused blinded `R2`/`R3` primary/secondary evaluations (`$0.5480` reused). Overall accuracy: **97.5% (39/40 decisions across 10 commits, not 40 independent tasks)**; individual arm accuracy: **90–100%**.*
+
+| Review Arm | Accuracy | Buggy Recall | Clean Specificity | False `NO_GO` | Escaped | Wall Time | Gen Tokens | Standalone Cost (USD) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | **R1 — Single `Mistral 5 Nano (high)`** | **10/10** | **6/6** | **4/4** | **0** | **0** | 559.1s | 151,369 | **$0.0437** |
 | **R2 — Single `Muse Glimmer 1.5 (high)`** | **10/10** | **6/6** | **4/4** | **0** | **0** | **440.6s** | **55,467** | $0.2102 |
@@ -149,9 +151,9 @@ Pre-registered, cryptographically frozen protocol comparing **3 homogeneous base
 | **R4 — Routed Chain (+`Nano Max` Adjudicator)** | **10/10** | **6/6** | **4/4** | **0** *(rescued `C2`)* | **0** | 1,575.1s | 304,128 | $0.5910 |
 
 ### Key Study 5 Findings (Stages 5.2–5.4)
-- **Critical negative finding:** Static-only auditing without test execution missed **84% (21/25)** of failing near-miss implementations in Track 5A (`11/12`, `9/10`, `65/66`), despite achieving **97–100%** accuracy on explicit requirement-level pre-fix defects in Track 5B. Execution-backed validation is non-negotiable in closed-loop implementation pipelines.
-- **Fixed heterogeneous routing (`Arm 5`) won hosted economics & operational speed:** **13.61 ver/$** (**10×** Homogeneous DaisyRose, **4.25×** Arm 4) and **8.34 ver/hr** (**2.8×** faster than Homogeneous DaisyRose). `Arm 2` (`Glimmer High`) achieved the highest token efficiency (**16.98 ver/Mtok**) and produced the sole `incorrect_to_correct` closed-loop repair (`T3`).
-- **Dispute adjudication worked as designed:** In Track 5B, `Mistral 5 Nano (max)` caught a factual Python `memoryview` `'c'`-format error in `DaisyRose XHigh`’s `C2` finding, refuted it, and restored `GO` (`10/10`). *(Held-out confirmation set `H1–H6` — Stage 5.5 — pending.)*
+- **Critical negative finding (validation architecture vs. model intelligence):** In Track 5A, `8/30` initial implementations passed first-pass and `22/30` failed; static-only auditors missed **18/22 (81.8%)** failing initial revisions on Round 0 (`4` triggered repair; `1` repaired `incorrect_to_correct`, `3` failed Round 1 and were approved as `GO`), yielding **21/30 (70.0%)** final incorrect approvals (`21/25 = 84.0%` across all failing `rev0+rev1` revisions). Yet the exact same models classified **39/40 (97.5%; 90–100% per arm)** historical review decisions correctly in Track 5B. Static review of newly generated near-miss code (`11/12`, `9/10`, `65/66`) cannot substitute for execution-backed validation.
+- **Fixed heterogeneous routing (`Arm 5`) won hosted economics & operational speed:** **13.61 ver/$** (**10×** Homogeneous DaisyRose, **4.25×** Arm 4 — 76.5% lower cost than Arm 4 at equal verified count) and **8.34 ver/hr** (**2.8×** faster than Homogeneous DaisyRose). `Arm 2` (`Glimmer High`) achieved the highest token efficiency (**16.98 ver/Mtok**) and produced the sole `incorrect_to_correct` repair (`T3`). *Scope note: neither Arm 4 nor Arm 5 triggered repairs in Stage 5.2 (12 role-runs = 6 implementations + 6 audits), so Stage 5.2 evaluated initial allocation policies while their escalation/arbitration paths remained unexercised.*
+- **Dispute adjudication worked as designed:** In Track 5B, `Mistral 5 Nano (max)` caught a factual Python `memoryview` `'c'`-format error in `DaisyRose XHigh`’s `C2` finding, refuted it, and restored `GO` (`10/10`). *(Held-out confirmation set `H1–H6` — Stage 5.5 — in progress.)*
 
 ---
 
